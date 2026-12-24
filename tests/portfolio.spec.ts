@@ -98,3 +98,19 @@ test("both pages fit the viewport without runtime errors", async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
+test("education is a standalone destination from either page", async ({
+  page,
+}) => {
+  for (const path of ["/", "/projects/"]) {
+    await page.goto(path);
+    await page.getByRole("link", { name: "Education", exact: true }).click();
+    await expect(page).toHaveURL(/\/#education$/);
+    const education = page.getByRole("region", { name: "Education" });
+    await expect(education).toBeInViewport();
+    await expect(education.getByRole("heading", { level: 3 })).toHaveText(
+      "Bachelor of Technology in Computer Science",
+    );
+    await expect(education.locator("time")).toHaveText("2017");
+    await expect(page.getByText(/Bachelor of Technology/)).toHaveCount(1);
+  }
+});

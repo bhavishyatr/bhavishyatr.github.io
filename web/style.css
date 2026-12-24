@@ -544,3 +544,45 @@ nav a[aria-current] {
   transform-origin: right;
   transform: rotate(-45deg);
 }
+#education {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.degree h3 {
+  margin-top: 8px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+@media (max-width: 800px) {
+  #education {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  nav {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+  }
+}
+@media (max-width: 540px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 14px;
+    text-align: center;
+  }
+  nav a {
+    padding: 7px 0;
+  }
+  nav a:last-child {
+    display: block;
+    border: 0;
+    padding: 7px 0;
+  }
+}
