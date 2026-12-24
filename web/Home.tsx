@@ -4,6 +4,7 @@ export function Home() {
     <>
       <Hero />
       <Experience />
+      <Education />
       <Workflow />
       <Skills />
     </>
@@ -206,6 +207,22 @@ function Experience() {
     </section>
   );
 }
+function Education() {
+  return (
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div className="degree">
+        <span className="tag">
+          Class of <time dateTime="2017">2017</time>
+        </span>
+        <h3>
+          Bachelor of Technology in <em>Computer Science</em>
+        </h3>
+      </div>
+    </section>
+  );
+}
+
 function Workflow() {
   return (
     <section id="ai">
@@ -352,7 +369,6 @@ function Skills() {
         </div>
       </div>
       <Demo />
-      <p>Bachelor of Technology in Computer Science · 2017</p>
     </section>
   );
 }

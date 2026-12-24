@@ -14,6 +14,7 @@ export function mount(page: ReactNode, projects = false) {
           <a href="/projects/" aria-current={projects ? "page" : undefined}>
             Projects
           </a>
+          <a href="/#education">Education</a>
           <a href="/#ai">AI workflow</a>
           <a href="/#skills">Skills</a>
           <a href="https://github.com/bhavishyatr">
