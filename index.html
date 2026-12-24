@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhavishya T. — Full Stack Engineer</title>
-<meta name="description" content="Bhavishya T. is a full stack engineer specializing in React, JavaScript and TypeScript, building .NET APIs and using OpenAI Codex for AI-assisted development.">
+<meta name="description" content="Bhavishya T. is a full stack engineer specializing in React, JavaScript and TypeScript, with experience in .NET APIs and AI-assisted development.">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#311f27;--red:#a33424;--line:#dbd4ca}
@@ -59,7 +59,9 @@ section{padding:38px 0}.bar{margin-bottom:22px}.bar .tag{display:none}
 .skills h3{font-size:26px}
 .skills .tools{font-size:14px;color:var(--red);font-weight:600}
 #ai>p{font-size:18px;margin-top:20px}
-.demo{padding:clamp(20px,4vw,44px);background:var(--ink);color:#fff8ee;border-radius:18px}
+#ai>.credit{font-size:15px}
+.credit a{text-decoration:underline;text-underline-offset:3px}
+.demo{margin-bottom:32px;padding:clamp(20px,4vw,44px);background:var(--ink);color:#fff8ee;border-radius:18px}
 .demo p{color:#eeded9;margin:14px 0 22px;max-width:72ch}
 .demo .tag{color:#ffb591;display:block;margin-bottom:10px}
 .results{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
@@ -133,22 +135,13 @@ section{padding:38px 0}.bar{margin-bottom:22px}.bar .tag{display:none}
 </section>
 <section id="ai">
 <h2>How I use <em>AI</em></h2>
-<p>I use OpenAI Codex as a coding partner. I decide what the feature should do, give Codex a focused task, and check the result against the original requirements.</p>
+<p>I use AI daily to question design choices, turn vague requirements into testable rules, and investigate bugs. I review the code and verify the behavior before I accept a change.</p>
 <div class="skills">
-<div><span class="tag">01 / Plan</span><h3>Define the behavior</h3><p>I share the relevant code and project conventions, then ask Codex to challenge my assumptions. For a dashboard filter, what should happen if a user changes it twice before the first request finishes?</p></div>
-<div><span class="tag">02 / Build</span><h3>Reproduce the bug</h3><p>I ask Codex to draft a small test that returns the two responses in reverse order. Once the test shows stale data on screen, I can evaluate a fix without changing unrelated code.</p></div>
-<div><span class="tag">03 / Verify</span><h3>Review the fix</h3><p>I read the diff, check the TypeScript types, and run the regression test. Then I try both response orders in the browser and check what the user actually sees.</p></div>
+<div><span class="tag">01 / Planning</span><h3>Grill Me</h3><p>I ask AI to interview me about a feature, one decision at a time. For a dashboard export, a question like “Should this include the current page or every matching record?” can change the API design.</p></div>
+<div><span class="tag">02 / Documentation</span><h3>Grill Me With Docs</h3><p>I use the same questions with the project docs open. I check the answers against the code, then record the terms and decisions we’ve settled on so the next developer knows exactly what “export all” means.</p></div>
+<div><span class="tag">03 / Testing</span><h3>Check the edge cases</h3><p>I ask AI to suggest cases I might have missed, such as an empty result or a filter that spans several pages. I review the proposed tests, run them, and compare the exported rows with the expected results.</p></div>
 </div>
-<div class="demo">
-<span class="tag">Interactive example · JavaScript</span>
-<h3>Which filter wins?</h3>
-<p>You select “All items” and then “Low stock.” By default, the second request finishes first. Run the simulation to see how two versions of the dashboard handle the same responses.</p>
-<label style="display:block;margin-bottom:16px"><input type="checkbox" id="order"> Return responses in the order requested</label>
-<button id="simulate" type="button">Run simulation →</button>
-<div aria-live="polite" aria-atomic="true">
-<div class="results"><div>Without a check<strong id="plain">Ready</strong></div><div>With a request ID<strong id="guarded">Ready</strong></div></div>
-<p id="explain">The expected result is “Low stock,” the last filter you selected. This example uses simulated responses.</p>
-</div></div>
+<p class="credit">My daily versions of Grill Me and Grill Me With Docs are adapted from <a href="https://github.com/mattpocock/skills">Matt Pocock’s skills ↗</a>.</p>
 </section>
 <section id="skills"><h2>Technical <em>skills</em></h2>
 <div class="skills">
@@ -160,8 +153,18 @@ section{padding:38px 0}.bar{margin-bottom:22px}.bar .tag{display:none}
 <div><h3>Testing &amp; accessibility</h3><p>I test components and hooks, reproduce UI bugs, and check for accessibility issues.</p><p class="tools">Vitest · Jest · React Testing Library · Cypress · axe-core · pa11y</p></div>
 <div><h3>Cloud &amp; delivery</h3><p>I build serverless APIs and automate code quality checks in delivery pipelines.</p><p class="tools">AWS Lambda · API Gateway · ECS · S3 · Git · Jenkins · ESLint</p></div>
 <div><h3>Performance</h3><p>I split code by route, defer image loading, and use caching to reduce API response times.</p><p class="tools">Lazy loading · Memoization · SQL tuning</p></div>
-<div><h3>AI-assisted development</h3><p>I turn requirements into small changes and review generated code against focused tests.</p><p class="tools">OpenAI Codex · Prompt design · Regression testing</p></div>
+<div><h3>AI-assisted development</h3><p>I turn requirements into small changes and review generated code against focused tests.</p><p class="tools">Requirements analysis · Design review · Regression testing</p></div>
 </div>
+<div class="demo" id="demo">
+<span class="tag">Interactive example · JavaScript</span>
+<h3>Handling out-of-order API responses</h3>
+<p>You select “All items” and then “Low stock.” By default, the second request finishes first. Compare a dashboard that displays every response with one that checks whether the response belongs to your latest selection.</p>
+<label style="display:block;margin-bottom:16px"><input type="checkbox" id="order"> Return responses in the order requested</label>
+<button id="simulate" type="button">Run simulation →</button>
+<div aria-live="polite" aria-atomic="true">
+<div class="results"><div>Without a check<strong id="plain">Ready</strong></div><div>With a request ID<strong id="guarded">Ready</strong></div></div>
+<p id="explain">The expected result is “Low stock,” the last filter you selected. This example uses simulated responses.</p>
+</div></div>
 <p>Bachelor of Technology in Computer Science · 2017</p></section>
 </main>
 <footer><a href="https://github.com/bhavishyatr">github.com/bhavishyatr ↗</a><a href="#top">Back to top ↑</a></footer>
@@ -191,6 +194,11 @@ function request(label,delay){
     }
   },delay);
 }
+order.addEventListener('change',()=>{
+  plain.textContent=guarded.textContent='Ready';
+  explanation.textContent=order.checked?'The first request will finish first. Compare both views while the second request is pending.':'The second request will finish first. Watch what happens when the older response arrives.';
+  run.textContent='Run simulation →';
+});
 run.addEventListener('click',()=>{
   pending=2;
   order.disabled=run.disabled=true;
