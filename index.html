@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavishya T. — Senior Frontend Developer</title>
+<meta name="description" content="Bhavishya T. builds real-time dashboards and data exploration tools using React, TypeScript and D3.js.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#311f27;--red:#a33424;--line:#dbd4ca}
+body{margin:0;background:#faf7ef;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header,main,footer{width:min(1140px,88%);margin:auto}
+header,nav,footer,.actions,.bar{display:flex;align-items:center;justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+nav,.actions{gap:32px;font-size:15px}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--red)}
+.logo{font:bold 32px Georgia;letter-spacing:-3px}
+em,.logo span{color:var(--red)}
+nav a:last-child{border:1px solid;border-radius:30px;padding:8px 18px}
+.hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding:52px 0 66px}
+small,.tag,time{font:12px/1.6 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--red);font-weight:bold}
+small:before{content:'';display:inline-block;background:currentColor;height:8px;width:8px;border-radius:50%;margin-right:10px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.05em;line-height:1.05;margin:0}
+h1{font-size:clamp(66px,7.65vw,101px);margin:22px 0}
+p{color:#605352;margin:0;max-width:60ch}
+.hero p{font-size:clamp(18px,1.55vw,21px);max-width:440px}
+.actions{justify-content:flex-start;margin-top:34px}
+.actions a:first-child{background:var(--ink);color:white;padding:14px 24px;border-radius:40px}
+.actions a:first-child:hover{background:var(--red)}
+.actions a+a{border-bottom:1px solid}
+figure{margin:0;position:relative}
+svg{width:100%;display:block}
+section{padding:62px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(43px,5vw,65px)}
+.bar{margin-bottom:32px}
+details{border-top:1px solid var(--line)}
+summary{display:grid;grid-template-columns:7% 1fr auto 44px;align-items:center;gap:12px;cursor:pointer;padding:29px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';justify-self:end;font:26px Arial}
+details[open] summary:after{content:'−'}
+h3,.title{font:normal clamp(24px,2.55vw,34px)/1.15 Georgia;letter-spacing:-.035em}
+.title{font-family:Georgia}
+.detail{margin:0 0 32px calc(7% + 12px)}
+.detail p{font-size:18px;margin-bottom:18px}
+.tech{font-size:14px;color:var(--red)}
+.row{display:grid;grid-template-columns:27% 33% 1fr;gap:0;padding:24px 0;border-top:1px solid var(--line)}
+.row h3{font-size:25px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:36px 0}
+.skills p{margin-top:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px}
+@media(max-width:760px){
+header{padding:16px 0}nav{gap:15px;font-size:13px}nav a:last-child{padding:6px 10px}
+.hero{grid-template-columns:1fr;padding:52px 0 30px}h1{font-size:12.9vw;margin:16px 0}.actions{gap:21px;margin-top:24px;font-size:14px}.actions a:first-child{padding:12px 17px}
+figure{width:min(96%,415px);margin:21px auto 0}
+section{padding:38px 0}.bar{margin-bottom:22px}.bar .tag,summary .industry{display:none}
+summary{grid-template-columns:26px 1fr 20px;padding:22px 0;gap:6px}.detail{margin-left:32px}.detail p{font-size:16px}
+.row,.skills{grid-template-columns:1fr;gap:10px}.skills{gap:26px}time,small,.tag{font-size:11px}
+}
+@media(max-width:380px){nav a:nth-child(3){display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<header id="top"><a class="logo" href="#top" aria-label="Bhavishya T. home">BT<span>.</span></a>
+<nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="https://github.com/bhavishyatr">GitHub ↗</a></nav></header>
+<main>
+<div class="hero">
+<div><small>Senior Frontend Developer</small>
+<h1>Bhavishya <em>T.</em></h1>
+<p>I build React interfaces that help people follow live conversations, investigate unusual data, and make sense of thousands of records.</p>
+<div class="actions"><a href="#work">Explore my work　↓</a><a href="#experience">Experience</a></div></div>
+<figure aria-hidden="true">
+<svg viewBox="0 0 520 450" fill="none">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1" fill="#bfb09a"/></pattern>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb367"/><stop offset="1" stop-color="#ee5736"/></linearGradient>
+<linearGradient id="ink" x2=".8" y2=".6"><stop stop-color="#f1693e"/><stop offset="1" stop-color="#611538"/></linearGradient>
+</defs>
+<rect x="12" y="12" width="496" height="418" fill="url(#grid)"/>
+<circle cx="316" cy="166" r="135" fill="url(#sun)"/>
+<circle cx="316" cy="166" r="151" stroke="#b64728" stroke-width=".65"/>
+<path d="M8 47h14m-7-7v14M487 390h14m-7-7v14" stroke="#59212b"/>
+<g id="waves" stroke="url(#ink)" stroke-width="1.4"></g>
+</svg></figure></div>
+<section id="work"><div class="bar"><h2>Selected <em>work</em></h2><span class="tag">01 — 03</span></div>
+<details open><summary><span class="tag">01</span><span class="title">Real-time agent dashboard</span><span class="tag industry">Banking</span></summary>
+<div class="detail"><p>Support agents need to see a change in customer sentiment while a chat is still in progress. I built chat cards, sentiment indicators and notifications that update as events arrive. Custom React hooks handle the event stream, session timeouts and live metrics.</p>
+<div class="tech">React · TypeScript · Recoil · Server-Sent Events · Vitest</div></div></details>
+<details><summary><span class="tag">02</span><span class="title">Healthcare encounter reporting</span><span class="tag industry">Public sector</span></summary>
+<div class="detail"><p>I connect React screens to C# services that process healthcare encounters. During a SQL Server upgrade from 2016 to 2022, I compared record counts and report output across environments to catch discrepancies before release.</p>
+<div class="tech">React · C# · .NET · SQL Server · SSIS · SSRS</div></div></details>
+<details><summary><span class="tag">03</span><span class="title">Inventory explorer</span><span class="tag industry">Operations</span></summary>
+<div class="detail"><p>I paired D3 charts with a searchable grid so teams could move from an inventory overview to individual products. Custom cells flag low stock and reorder thresholds. Server-side pagination keeps the browser from having to load thousands of products at once.</p>
+<div class="tech">D3.js · AG Grid · React · Node.js · Express</div></div></details>
+</section>
+<section id="experience"><div class="bar"><h2>Experience</h2><span class="tag">7+ years</span></div>
+<div class="row"><time>Sep 2026 – Present</time><h3>Software Developer</h3><p>Building healthcare applications and modernizing .NET services and reporting workflows for state government.</p></div>
+<div class="row"><time>Aug 2025 – Aug 2026</time><h3>UI Developer</h3><p>Built a live banking dashboard and a query builder that let users save filters and export results as CSV or JSON.</p></div>
+<div class="row"><time>Jun 2023 – Sep 2023</time><h3>Application Developer</h3><p>Moved legacy screens to Next.js and built sortable tables for reviewing financial disputes.</p></div>
+<div class="row"><time>Jul 2021 – Jun 2023</time><h3>Software Engineer</h3><p>Built inventory dashboards and cut API latency by 30% through caching, SQL tuning and load balancing.</p></div>
+<div class="row"><time>Jan 2018 – Jul 2021</time><h3>Programmer Analyst</h3><p>Built a content management system for nontechnical editors and reduced page load times by 40% with lazy image loading.</p></div>
+</section>
+<section id="skills"><h2>Technical <em>skills</em></h2>
+<div class="skills"><div><h3>Frontend</h3><p>React, TypeScript, JavaScript, Next.js, Redux Toolkit, Tailwind CSS</p></div>
+<div><h3>Data &amp; services</h3><p>D3.js, AG Grid, Node.js, Express, C#, .NET, SQL Server, AWS</p></div>
+<div><h3>Testing &amp; accessibility</h3><p>Jest, Vitest, React Testing Library, Cypress, axe-core, pa11y</p></div></div>
+<p>Bachelor of Technology in Computer Science · 2017</p></section>
+</main>
+<footer><a href="https://github.com/bhavishyatr">github.com/bhavishyatr ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const waves=document.getElementById('waves');
+for(let i=0;i<66;i++){
+ const t=i/65, path=document.createElementNS('http://www.w3.org/2000/svg','path');
+ path.setAttribute('d',`M 8 ${260+75*t} C 120 ${-50+480*t} 147 ${480-350*t} 253 ${247+130*t} S 425 ${80+340*t} 512 ${185+120*t}`);
+ waves.append(path);
+}
+</script>
+</html>
