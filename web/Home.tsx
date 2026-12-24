@@ -96,10 +96,10 @@ function Experience() {
             business rules and connect the application to SQL Server.
           </p>
           <p>
-            I maintain the SSIS packages that load encounter data and the stored
-            procedures that feed SSRS reports. During the migration from SQL
-            Server 2016 to 2022, I compared record counts and report output
-            across both systems to find discrepancies before release.
+            I migrate SSIS workflows and reporting logic from SQL Server 2016 to
+            2022. When blank records appeared in SSRS reports, I traced them to
+            trailing rows in source files and updated the SQL stored procedure
+            to exclude them before they reached the reporting tables.
           </p>
           <p className="tech">
             React · JavaScript · C# · .NET · SQL Server · SSIS · SSRS
