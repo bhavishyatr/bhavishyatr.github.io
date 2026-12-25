@@ -314,57 +314,13 @@ footer {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.demo {
-  margin-bottom: 32px;
-  padding: clamp(20px, 4vw, 44px);
-  background: var(--ink);
-  color: #fff8ee;
-  border-radius: 18px;
-}
-.demo p {
-  color: #eeded9;
-  margin: 14px 0 22px;
-  max-width: 72ch;
-}
-.demo .tag {
-  color: #ffb591;
-  display: block;
-  margin-bottom: 10px;
-}
-.results {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin: 24px 0;
-}
-.results div {
-  border-block: 1px solid #765a61;
-  padding: 16px 0;
-}
-.results strong {
-  display: block;
-  font: 26px Georgia;
-  margin-top: 6px;
-}
-#simulate {
-  border: 0;
-  border-radius: 36px;
-  background: #ffcdad;
-  color: var(--ink);
-  padding: 13px 22px;
-  font: bold 15px Arial;
-  cursor: pointer;
-}
-#simulate:hover {
-  background: white;
-}
-#simulate:disabled {
-  opacity: 0.72;
-  cursor: wait;
-}
-.demo #explain {
-  font-size: 15px;
-  margin-bottom: 0;
+.role .employer {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--red);
+  margin-top: 8px;
+  text-wrap: balance;
 }
 @media (max-width: 900px) {
   .skills {
@@ -374,13 +330,6 @@ footer {
 @media (max-width: 650px) {
   .skills {
     grid-template-columns: 1fr;
-  }
-  .results {
-    gap: 12px;
-    font-size: 14px;
-  }
-  .results strong {
-    font-size: 21px;
   }
   nav {
     gap: 10px;

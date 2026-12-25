@@ -15,4 +15,4 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev`. Edit the source in `web/`, 
 3. Install Chromium with `npx playwright install --with-deps chromium --only-shell` and run `npm test`. A compatible local Chromium binary can also be selected with CHROMIUM_PATH.
 4. Run `npm run publishFiles` to refresh the generated root index, projects/index.html and assets/ for the existing GitHub Pages branch deployment. Reserve assets/ for generated files only. Include these files with the source changes in the same commit.
 
-The AI-assisted Playwright cases in tests/ check timeline navigation, public project links, filtering, reloads, and both response orders in the simulator. Expected results are explicit, and no external AI service is called at test time. The mobile profile emulates a small touchscreen in Chromium.
+The AI-assisted Playwright cases in tests/ check timeline navigation, public project links, filtering, reloads, and employer and role details. Expected results are explicit, and no external AI service is called at test time. The mobile profile emulates a small touchscreen in Chromium.

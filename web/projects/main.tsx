@@ -43,7 +43,7 @@ const projects: Project[] = [
     title: "This portfolio",
     category: "Web",
     description:
-      "A two-page React site with a request-order simulator and Playwright regression tests. Try changing the response order to see why request IDs matter.",
+      "A React and TypeScript portfolio with a filterable project gallery and Playwright regression tests for desktop and mobile layouts.",
     stack: "React · TypeScript · Vite · Playwright",
     icon: "M13 10L3 20L13 30M27 10L37 20L27 30M24 4L16 36",
   },
@@ -105,9 +105,6 @@ function Projects() {
                 {p.repo}
                 <span className="external" aria-hidden="true" />
               </a>
-              {p.repo === "bhavishyatr.github.io" && (
-                <a href="/#demo">Try demo →</a>
-              )}
             </div>
           </article>
         ))}
