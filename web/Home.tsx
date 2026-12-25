@@ -1,4 +1,3 @@
-import { Demo } from "./Demo";
 export function Home() {
   return (
     <>
@@ -87,7 +86,10 @@ function Experience() {
       <article className="row">
         <div className="role">
           <span className="tag">Sep 2026 – Present</span>
-          <h3>Software Developer</h3>
+          <h3>Senior Software Developer</h3>
+          <p className="employer">
+            State of Arizona · Division of Developmental Disabilities
+          </p>
         </div>
         <div className="project">
           <h4>Healthcare encounter processing and reporting</h4>
@@ -98,9 +100,7 @@ function Experience() {
           </p>
           <p>
             I migrate SSIS workflows and reporting logic from SQL Server 2016 to
-            2022. When blank records appeared in SSRS reports, I traced them to
-            trailing rows in source files and updated the SQL stored procedure
-            to exclude them before they reached the reporting tables.
+            2022.
           </p>
           <p className="tech">
             React · JavaScript · C# · .NET · SQL Server · SSIS · SSRS
@@ -110,25 +110,32 @@ function Experience() {
       <article className="row">
         <div className="role">
           <span className="tag">Aug 2025 – Aug 2026</span>
-          <h3>UI Developer</h3>
+          <h3>Senior Software Engineer</h3>
+          <p className="employer">Wells Fargo</p>
         </div>
         <div className="project">
-          <h4>Real-time banking dashboard</h4>
+          <h4>Real-time banking dashboard and forecast automation</h4>
           <p>
-            I built a React and TypeScript dashboard for agents handling several
-            customer chats at once. Chat cards showed sentiment changes,
-            notifications, and session metrics as events arrived. I wrote custom
-            hooks to manage the event stream and track timeouts for each
-            conversation.
+            I built a React and TypeScript dashboard that helped agents manage
+            simultaneous customer chats. Custom hooks handled live updates,
+            session timeouts, and sentiment indicators. I paired D3 charts with
+            a searchable grid so users could explore individual records, save
+            filters, and export data.
           </p>
           <p>
-            For deeper analysis, I paired D3 charts with a searchable grid.
-            Users could drill into individual records, save a set of filters in
-            a query builder, and export the results as CSV or JSON. I tested the
-            components and hooks with Vitest and React Testing Library.
+            I built REST endpoints for Java microservices using Spring Boot and
+            integrated Apache Kafka to consume and process events.
+          </p>
+          <p>
+            I automated the transfer of customer forecasts from the machine
+            learning team to a downstream system. The workflow checked the data
+            against multiple services and cleaned the records before Playwright
+            submitted them. This reduced the manual work required of production
+            support teams.
           </p>
           <p className="tech">
-            React · TypeScript · Recoil · Server-Sent Events · D3.js · AG Grid
+            React · TypeScript · Server-Sent Events · D3.js · AG Grid · Java ·
+            Spring Boot · Apache Kafka · Playwright
           </p>
         </div>
       </article>
@@ -136,6 +143,7 @@ function Experience() {
         <div className="role">
           <span className="tag">Jun 2023 – Sep 2023</span>
           <h3>Application Developer</h3>
+          <p className="employer">IBM Private Limited</p>
         </div>
         <div className="project">
           <h4>Financial dispute review</h4>
@@ -160,6 +168,7 @@ function Experience() {
         <div className="role">
           <span className="tag">Jul 2021 – Jun 2023</span>
           <h3>Software Engineer</h3>
+          <p className="employer">CGI</p>
         </div>
         <div className="project">
           <h4>Inventory explorer and stock alerts</h4>
@@ -185,6 +194,7 @@ function Experience() {
         <div className="role">
           <span className="tag">Jan 2018 – Jul 2021</span>
           <h3>Associate Professional Programmer Analyst</h3>
+          <p className="employer">DXC Technology</p>
         </div>
         <div className="project">
           <h4>Content management and web analytics</h4>
@@ -297,11 +307,11 @@ function Skills() {
         <div>
           <h3>APIs &amp; services</h3>
           <p>
-            I implement business rules in .NET and integrate REST APIs with Java
-            Spring Boot teams.
+            I build REST APIs in .NET and Java microservices with Spring Boot. I
+            use Kafka to consume and process events.
           </p>
           <p className="tools">
-            C# · .NET · Node.js · Express · Java Spring Boot integration
+            C# · .NET · Java · Spring Boot · Apache Kafka · Node.js · Express
           </p>
         </div>
         <div>
@@ -368,7 +378,6 @@ function Skills() {
           </p>
         </div>
       </div>
-      <Demo />
     </section>
   );
 }

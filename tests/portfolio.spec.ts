@@ -55,34 +55,36 @@ test("projects are separate, filterable and link to public repositories", async 
     if (filter !== "All")
       await expect(cards.locator(".tag")).toHaveText(Array(count).fill(filter));
   }
-  await page.getByText("Try demo →").click();
-  await expect(page.locator("#demo")).toBeInViewport();
+  await expect(page.locator('a[href*="#demo"]')).toHaveCount(0);
 });
-test("late responses, retry and reset preserve the latest selection", async ({
+test("experience identifies each employer and the banking automation work", async ({
   page,
 }) => {
-  await page.goto("/#demo");
-  const button = page.locator("#simulate"),
-    order = page.getByRole("checkbox");
-  await button.click();
-  await expect(order).toBeDisabled();
-  await expect(button).toBeDisabled();
-  await expect(page.locator("#plain")).toHaveText("All items");
-  await expect(page.locator("#guarded")).toHaveText("Low stock");
-  await button.click();
-  await expect(button).toBeEnabled();
-  await expect(page.locator("#plain")).toHaveText("All items");
-  await order.check();
-  await expect(page.locator("#plain")).toHaveText("Ready");
-  await expect(page.locator("#guarded")).toHaveText("Ready");
-  await button.click();
-  await expect(page.locator("#plain")).toHaveText("All items");
-  await expect(page.locator("#guarded")).toHaveText("Loading…");
-  await expect(button).toBeEnabled();
-  await expect(page.locator(".results strong")).toHaveText([
-    "Low stock",
-    "Low stock",
+  await page.goto("/#experience");
+  const roles = page.locator("#experience article");
+  await expect(roles.locator(".employer")).toHaveText([
+    "State of Arizona · Division of Developmental Disabilities",
+    "Wells Fargo",
+    "IBM Private Limited",
+    "CGI",
+    "DXC Technology",
   ]);
+  await expect(roles.first().getByRole("heading", { level: 3 })).toHaveText(
+    "Senior Software Developer",
+  );
+  await expect(roles.first()).not.toContainText("blank records");
+  const bank = roles.nth(1);
+  await expect(bank.getByRole("heading", { level: 3 })).toHaveText(
+    "Senior Software Engineer",
+  );
+  for (const skill of [
+    "Spring Boot",
+    "Apache Kafka",
+    "Playwright",
+    "production support",
+  ])
+    await expect(bank).toContainText(skill);
+  await expect(page.locator("#demo")).toHaveCount(0);
 });
 test("both pages fit the viewport without runtime errors", async ({ page }) => {
   const errors: string[] = [];
